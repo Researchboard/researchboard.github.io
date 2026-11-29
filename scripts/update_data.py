@@ -716,7 +716,9 @@ def main() -> int:
     if now_totals:
         last_m = (history.get("market") or [{}])[-1]
         market = market_change(now_totals, prev_totals, days.get(iso(newest), {}).get("pubmed_added"), deltas,
-                               last_m.get("flagged", "") if last_m.get("to") == prev_totals.get("at") else "")
+                               # only a real clean-up day makes the next day "not comparable" (not a chain of flags)
+                               last_m.get("flagged", "") if (last_m.get("to") == prev_totals.get("at")
+                                                             and last_m.get("flagged", "").startswith("clean-up")) else "")
         if market:
             inst_country = safe("market institution countries", lambda: institution_countries(
                 [i["id"] for i in market["institutions"]], inst_country), inst_country)

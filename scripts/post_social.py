@@ -89,8 +89,7 @@ def wait_until_live(url: str, tries: int = 10, pause: int = 30) -> bool:
     import time
     for i in range(tries):
         try:
-            req = urllib.request.Request(url + ("&" if "?" in url else "?") + f"v={int(time.time())}",
-                                         method="GET", headers={"User-Agent": "ResearchBoard-poster"})
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": "ResearchBoard-poster"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 if r.status == 200 and r.headers.get("Content-Type", "").startswith("image"):
                     return True
@@ -291,10 +290,14 @@ def post_via_make(hook: str, msg: dict) -> str:
         return "skipped (no image card today)"
     if DRY:
         return "dry run via Make"
-    if not wait_until_live(msg["card_url"]):
+    # Make gets the exact address we checked. The "?v=" makes it a fresh address, so a "Not Found" the
+    # web cache remembered from before the card was published can't reach Make (that switched it off on Nov 10).
+    import time
+    image = msg["card_url"] + ("&" if "?" in msg["card_url"] else "?") + f"v={int(time.time())}"
+    if not wait_until_live(image):
         raise RuntimeError("image card not online yet; not sent to Make (it would switch the scenario off)")
     payload = {"day": msg["day"], "title": msg["title"], "text": msg["text"],
-               "link": msg["url"], "image_url": msg["card_url"]}
+               "link": msg["url"], "image_url": image}
     status, _, res = request("POST", hook, payload, headers={"Content-Type": "application/json"})
     return f"posted (sent to Make, HTTP {status}: {str(res)[:40]})"
 
