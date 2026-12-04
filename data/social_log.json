@@ -127,7 +127,6 @@
   "2026-12-04-papers"
  ],
  "linkedin_spotlight": [
-  "2026-11-07-rising",
   "2026-11-07-fields",
   "2026-11-07-scientists",
   "2026-11-08-countries",
@@ -186,10 +185,10 @@
   "2026-12-03-scientists",
   "2026-12-03-countries",
   "2026-12-04-universities",
-  "2026-12-04-papers"
+  "2026-12-04-papers",
+  "2026-12-04-journals"
  ],
  "bluesky_spotlight": [
-  "2026-11-12-fields",
   "2026-11-12-scientists",
   "2026-11-12-countries",
   "2026-11-13-universities",
@@ -248,7 +247,8 @@
   "2026-12-03-scientists",
   "2026-12-03-countries",
   "2026-12-04-universities",
-  "2026-12-04-papers"
+  "2026-12-04-papers",
+  "2026-12-04-journals"
  ],
  "bluesky": [
   "2026-10-24",
