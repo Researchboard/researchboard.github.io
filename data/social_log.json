@@ -79,7 +79,6 @@
   "2026-12-06"
  ],
  "facebook_spotlight": [
-  "2026-11-18-papers",
   "2026-11-18-journals",
   "2026-11-18-rising",
   "2026-11-19-fields",
@@ -138,10 +137,10 @@
   "2026-12-11-universities",
   "2026-12-11-papers",
   "2026-12-12-scientists",
-  "2026-12-12-rising"
+  "2026-12-12-rising",
+  "2026-12-12-fields"
  ],
  "linkedin_spotlight": [
-  "2026-11-13-papers",
   "2026-11-13-journals",
   "2026-11-14-rising",
   "2026-11-14-fields",
@@ -200,10 +199,10 @@
   "2026-12-11-universities",
   "2026-12-11-papers",
   "2026-12-12-scientists",
-  "2026-12-12-rising"
+  "2026-12-12-rising",
+  "2026-12-12-fields"
  ],
  "bluesky_spotlight": [
-  "2026-11-18-journals",
   "2026-11-18-rising",
   "2026-11-19-fields",
   "2026-11-19-scientists",
@@ -262,7 +261,8 @@
   "2026-12-11-universities",
   "2026-12-11-papers",
   "2026-12-12-scientists",
-  "2026-12-12-rising"
+  "2026-12-12-rising",
+  "2026-12-12-fields"
  ],
  "bluesky": [
   "2026-10-24",
